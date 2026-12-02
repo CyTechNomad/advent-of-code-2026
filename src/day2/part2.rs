@@ -31,7 +31,7 @@ fn count_steps(instructions: String) {
         let waypoint = pattern[current_pos];
         let count = *groupedInstructions.entry(waypoint).or_insert(0);
 
-        let mut distance_to_next_waypoint = 6 - last_pos as isize - (6 - current_pos as isize);
+        let mut distance_to_next_waypoint = current_pos as isize - last_pos as isize;
         if distance_to_next_waypoint <= 0 {
             distance_to_next_waypoint += 6
         }
