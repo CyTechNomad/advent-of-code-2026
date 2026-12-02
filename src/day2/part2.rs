@@ -3,7 +3,7 @@ use std::collections::HashMap;
 
 pub fn part2() {
     println!("This is Day2, Part 2");
-    let lines = read_input("src/day2/input.txt").expect("Could not read input file");
+    let lines = read_input("src/day2/input_test.txt").expect("Could not read input file");
 
     for line in lines {
         match line {
@@ -18,9 +18,9 @@ pub fn part2() {
 fn count_steps(instructions: String) {
     println!("-------------------------");
     let pattern: [char; 6] = ['r', 'o', 'y', 'g', 'b', 'v'];
-    let mut groupedInstructions: HashMap<char, isize> = HashMap::new();
+    let mut grouped_instructions: HashMap<char, isize> = HashMap::new();
     for destination in instructions.chars() {
-        *groupedInstructions.entry(destination).or_insert(0) += 1;
+        *grouped_instructions.entry(destination).or_insert(0) += 1;
     }
 
     let mut steps = 0;
@@ -29,7 +29,7 @@ fn count_steps(instructions: String) {
 
     loop {
         let waypoint = pattern[current_pos];
-        let count = *groupedInstructions.entry(waypoint).or_insert(0);
+        let count = *grouped_instructions.entry(waypoint).or_insert(0);
 
         let mut distance_to_next_waypoint = current_pos as isize - last_pos as isize;
         if distance_to_next_waypoint <= 0 {
